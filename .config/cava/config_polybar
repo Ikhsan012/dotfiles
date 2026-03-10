@@ -1,0 +1,18 @@
+[general]
+# Turunin ke 30 atau 40. 60Hz itu overkill buat text bar dan bikin CPU spike/lag.
+framerate = 40 
+bars = 10 
+# Makin gede angkanya, makin sensitif. Kalau terlalu liar, turunin.
+sensitivity = 100
+
+[smoothing]
+# Ini kuncinya "Gelombang". 
+# Integral: Bikin naik turunnya lebih rata (rata-rata), gak loncat-loncat.
+integral = 70
+# Monstercat: Bikin bass lebih smooth. (0 = off, 1 = on)
+monstercat = 1
+# Gravity: Seberapa cepet bar-nya jatoh. 
+# Makin kecil angka = makin lambat jatohnya (efek floaty/gelombang).
+gravity = 100 
+# Ignroe: Abaikan noise kecil (biar bar gak getar-getar sendiri pas sepi).
+ignore = 5

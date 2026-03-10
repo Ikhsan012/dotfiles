@@ -1,0 +1,55 @@
+## CAVA CONFIG - TOKYO NIGHT GRADIENT
+
+[general]
+# Framerate tinggi biar smooth (sesuai refresh rate monitor lu, 60hz biasanya)
+framerate = 60
+
+# Sensitivitas (makin tinggi makin peka sama suara pelan)
+sensitivity = 100
+
+# Biar bar-nya gak terlalu rapet atau renggang
+bar_width = 3
+bar_spacing = 1
+
+# Autosens: Cava bakal nyesuain sensitivitas otomatis (rekomendasi: 1)
+autosens = 1
+
+[input]
+# Karena lu pake Manjaro, biasanya method 'pulse' atau 'pipewire' paling aman.
+method = pipewire
+source = auto
+
+[output]
+# Kita pake ncurses (terminal output)
+method = ncurses
+
+# Karakter visualizer. 
+# " " (blok penuh) itu paling clean.
+style = mono
+
+[color]
+# --- THE MAGIC HAPPENS HERE ---
+
+# Background 'default' artinya ikut transparansi terminal (Picom) lu.
+# Jadi dia bakal transparan, gak item pekat.
+background = 'default'
+
+# Aktifin mode gradasi
+gradient = 1
+gradient_count = 6
+
+# Urutan warna Tokyo Night (Bawah ke Atas):
+# Cyan -> Blue -> Purple -> Red
+
+gradient_color_1 = '#7dcfff'
+gradient_color_2 = '#7aa2f7'
+gradient_color_3 = '#b4f9f8'
+gradient_color_4 = '#bb9af7'
+gradient_color_5 = '#ff9e64'
+gradient_color_6 = '#f7768e'
+
+[smoothing]
+# Biar gerakannya "fluid" kayak air, gak patah-patah
+monstercat = 1
+waves = 0
+gravity = 100

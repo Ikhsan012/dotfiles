@@ -1,0 +1,88 @@
+/* ROFI SIDEBAR - NEON COMET STYLE */
+
+configuration {
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font Bold 10";
+}
+
+* {
+    /* Palette Polybar Lu */
+    bg: #13151f;
+    bg-alt: #1f2335;
+    fg: #c0caf5;
+    accent: #c099ff; /* Ungu */
+    urgent: #ff757f;
+
+    background-color: @bg;
+    text-color: @fg;
+}
+
+window {
+    /* POSISI DI KANAN (EAST) */
+    location: east;
+    anchor:   east;
+    x-offset: -10px;    /* Jarak dari kanan */
+    y-offset: 0px;      /* Jarak dari atas (biar gak numpuk polybar, atur script nanti) */
+    
+    height: 90%;        /* Tinggi panel */
+    width: 350px;       /* Lebar panel */
+    
+    border: 2px;
+    border-color: @accent;
+    border-radius: 15px;
+    children: [mainbox];
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    padding: 20px;
+    spacing: 15px;
+}
+
+inputbar {
+    /* Kita jadiin inputbar sebagai HEADER (Jam/Tanggal) */
+    children: [ prompt ];
+    background-color: @bg-alt;
+    border-radius: 10px;
+    padding: 20px;
+    background-image: linear-gradient(to right, #86e1fc, #c099ff); /* Gradasi Header */
+}
+
+prompt {
+    background-color: transparent;
+    text-color: #13151f; /* Teks hitam biar kontras sama gradasi */
+    font: "JetBrainsMono Nerd Font Bold 16";
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    spacing: 10px;
+    margin: 10px 0 0 0;
+}
+
+element {
+    padding: 15px;
+    background-color: @bg-alt;
+    border-radius: 10px;
+    children: [ element-icon, element-text ];
+}
+
+element-icon {
+    size: 32px;
+    margin: 0 15px 0 0;
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align: 0.5;
+    font: "JetBrainsMono Nerd Font 12";
+    background-color: transparent;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: @bg;
+}

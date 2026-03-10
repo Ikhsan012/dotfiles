@@ -1,0 +1,106 @@
+/*******************************************************************************
+ * ROFI Color theme - Kimi no Na wa (Compact)
+ * User: Ikhsan Null
+ * Resolution: 1366x768 Optimized
+ *******************************************************************************/
+
+* {
+    /* --- PALETTE (Sama kayak Polybar) --- */
+    bg-col:  #13151f;
+    bg-col-light: #1f2335;
+    border-col: #1f2335;
+    selected-col: #1f2335;
+    blue: #86e1fc;
+    fg-col: #c0caf5;
+    fg-col2: #ff757f; /* Pink Accent */
+    grey: #565f89;
+
+    width: 500; /* Lebar pas, gak kegedean */
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+element-text, element-icon , mode-switcher {
+    background-color: inherit;
+    text-color:       inherit;
+}
+
+window {
+    height: 320px; /* Tinggi dibatasin biar gak menuhin layar */
+    border: 2px;
+    border-color: @fg-col2; /* Border Pink tipis */
+    background-color: @bg-col;
+    border-radius: 6px;
+}
+
+mainbox {
+    background-color: @bg-col;
+}
+
+inputbar {
+    children: [prompt,entry];
+    background-color: @bg-col;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+prompt {
+    background-color: @fg-col2;
+    padding: 6px;
+    text-color: @bg-col;
+    border-radius: 3px;
+    margin: 20px 0px 0px 20px;
+}
+
+textbox-prompt-colon {
+    expand: false;
+    str: ":";
+}
+
+entry {
+    padding: 6px;
+    margin: 20px 0px 0px 10px;
+    text-color: @fg-col;
+    background-color: @bg-col;
+}
+
+listview {
+    border: 0px 0px 0px;
+    padding: 6px 0px 0px;
+    margin: 10px 20px 0px 20px;
+    columns: 1; /* Satu kolom aja biar rapi */
+    lines: 5;   /* Tampilin 5 baris aja biar ringkas */
+    background-color: @bg-col;
+}
+
+element {
+    padding: 5px;
+    background-color: @bg-col;
+    text-color: @fg-col;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element selected {
+    background-color:  @selected-col;
+    text-color: @fg-col2; /* Teks jadi Pink pas dipilih */
+    border-radius: 3px;
+}
+
+mode-switcher {
+    spacing: 0;
+}
+
+button {
+    padding: 10px;
+    background-color: @bg-col-light;
+    text-color: @grey;
+    vertical-align: 0.5; 
+    horizontal-align: 0.5;
+}
+
+button selected {
+    background-color: @bg-col;
+    text-color: @blue;
+}

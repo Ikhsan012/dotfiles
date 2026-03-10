@@ -1,0 +1,237 @@
+# i3 config file (v4) - "NEON COMET EDITION"
+# Optimized for 1366x768 & IT Workflow
+
+# --- MOD KEY ---
+set $mod Mod4
+
+# --- FONT (Match sama Polybar) ---
+# Biar terminal & window title lu senada sama bar
+font pango:JetBrainsMono Nerd Font Bold 9
+
+# --- MOUSE INTERACTION ---
+# Tahan tombol Super ($mod) + Klik Kiri mouse buat geser window floating
+# Tahan tombol Super ($mod) + Klik Kanan mouse buat resize window floating
+floating_modifier $mod
+
+# --- MOUSE INTERACTION ---
+# Tahan tombol Super ($mod) + Klik Kiri mouse buat geser window floating
+# Tahan tombol Super ($mod) + Klik Kanan mouse buat resize window floating
+floating_modifier $mod
+
+# --- COLOR PALETTE (From Polybar) ---
+set $bg-color            #13151f
+set $inactive-bg-color   #1f2335
+set $text-color          #c0caf5
+set $inactive-text-color #676e95
+set $urgent-bg-color     #ff757f
+set $focused-border      #c099ff 
+
+# --- WINDOW COLORS ---
+# class                 border           backgr.          text             indicator        child_border
+client.focused          $focused-border  $bg-color        $text-color      $focused-border  $focused-border
+client.focused_inactive $inactive-bg-color $inactive-bg-color $inactive-text-color $inactive-bg-color $inactive-bg-color
+client.unfocused        $inactive-bg-color $inactive-bg-color $inactive-text-color $inactive-bg-color $inactive-bg-color
+client.urgent           $urgent-bg-color $urgent-bg-color $text-color      $urgent-bg-color $urgent-bg-color
+client.placeholder      #000000          #0c0c0c          #ffffff          #000000          #0c0c0c
+client.background       #13151f
+
+# --- BORDERS & GAPS (768p Optimized) ---
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+
+# Gaps dikecilin jadi 6px biar gak buang tempat di layar laptop
+gaps inner 6
+gaps outer 0
+
+# Smart Gaps: Kalau cuma 1 window, gaps & border ilang (Focus Mode)
+smart_gaps on
+smart_borders on
+
+# --- SYSTEM & AUDIO CONTROL ---
+# Gw keep settingan audio lu yang pake amixer/mpc [cite: 5]
+bindsym XF86AudioRaiseVolume exec --no-startup-id amixer -q set Master 5%+ unmute && pkill -RTMIN+10 i3blocks
+bindsym XF86AudioLowerVolume exec --no-startup-id amixer -q set Master 5%- unmute && pkill -RTMIN+10 i3blocks
+bindsym XF86AudioMute exec --no-startup-id amixer -q set Master toggle && pkill -RTMIN+10 i3blocks
+bindsym XF86AudioPlay exec mpc toggle
+bindsym XF86AudioNext exec mpc next
+bindsym XF86AudioPrev exec mpc prev
+bindsym XF86AudioStop exec mpc stop
+
+# --- KEYBINDINGS (Custom punya lu) ---
+bindsym $mod+Return exec lxterminal
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+z exec --no-startup-id morc_menu
+
+# --- RESIZE MODE ---
+bindsym $mod+r mode "resize"
+
+mode "resize" {
+    # Vim Style (J, K, L, ;)
+    bindsym j resize shrink width 5 px or 5 ppt
+    bindsym k resize grow height 5 px or 5 ppt
+    bindsym l resize shrink height 5 px or 5 ppt
+    bindsym semicolon resize grow width 5 px or 5 ppt
+
+    # Arrow Keys
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+
+    # Exit Resize Mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+# --- EXTRA NAVIGATION ---
+# Pindah ke workspace sebelumnya (Alt-Tab versi i3)
+workspace_auto_back_and_forth yes
+bindsym $mod+b workspace back_and_forth
+bindsym $mod+Shift+b move container to workspace back_and_forth; workspace back_and_forth
+
+# Pindah Workspace Next/Prev (Pakai Ctrl+Arrow)
+bindsym $mod+Ctrl+Right workspace next
+bindsym $mod+Ctrl+Left workspace prev
+
+# Focus Parent (Penting buat milih container pembungkus)
+bindsym $mod+a focus parent
+
+bindsym $mod+Shift+Return exec --no-startup-id ~/.scripts/rofi_search.sh
+
+# Sticky Window (Biar window ngikut terus walau pindah workspace)
+bindsym $mod+Shift+s sticky toggle
+
+# --- UTILITIES & CUSTOM SCRIPTS ---
+# Audio Mixer (Terminal)
+bindsym $mod+Ctrl+m exec lxterminal -e 'alsamixer'
+
+# Music Player (Terminal)
+bindsym $mod+F5 exec lxterminal -e 'music'
+
+# Display Setup Script
+bindsym $mod+p exec --no-startup-id ~/.config/i3/scripts/display_setup.sh
+
+# Force Kill Window (Xkill - Cursor jadi tengkorak)
+bindsym $mod+Ctrl+x --release exec --no-startup-id xkill
+
+# Lock Screen (Blurlock)
+bindsym $mod+9 exec --no-startup-id betterlockscreen -l dim
+
+# Dunst Restart (Buat notifikasi error)
+bindsym $mod+Shift+d --release exec "killall dunst; exec notify-send 'restart dunst'"
+bindsym $mod+t exec --no-startup-id "killall -q picom && notify-send 'Picom MATI 💀' || (picom -b && notify-send 'Picom NYALA ✨')"
+# exec --no-startup-id swaync
+
+# Clipboard & Menu Tools 
+bindsym $mod+c exec rofi -modi "clipboard:greenclip print" -show clipboard
+bindsym $mod+Ctrl+b exec terminal -e 'bmenu'
+
+# Apps
+bindsym $mod+F2 exec brave
+bindsym $mod+F3 exec thunar
+bindsym $mod+Shift+F3 exec pcmanfm_pkexec
+
+# Compositor (Picom) Control
+# bindsym $mod+t exec --no-startup-id pkill picom
+# bindsym $mod+Ctrl+t exec --no-startup-id picom -b
+
+# Screenshot (i3-scrot) [cite: 7]
+bindsym Print exec --no-startup-id i3-scrot
+bindsym $mod+Print --release exec --no-startup-id i3-scrot -w
+bindsym $mod+Shift+Print --release exec --no-startup-id i3-scrot -s
+
+# --- MISSING LINK: MOVE WITH ARROW KEYS ---
+# Ini yang bikin window lu bisa tukeran tempat pake tombol panah
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# --- NAVIGATION WITH ARROW KEYS ---
+# Ini buat pindah fokus (lihat tetangga) pake panah
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move Window
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+semicolon move right
+
+# Split & Layouts
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Scratchpad (Fitur Wajib anak IT)
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# --- WORKSPACES ---
+# Pake angka aja biar clean, icon udah diurus Polybar
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+6 workspace 6
+bindsym $mod+7 workspace 7
+bindsym $mod+8 workspace 8
+
+bindsym $mod+Shift+1 move container to workspace 1; workspace 1
+bindsym $mod+Shift+2 move container to workspace 2; workspace 2
+bindsym $mod+Shift+3 move container to workspace 3; workspace 3
+bindsym $mod+Shift+4 move container to workspace 4; workspace 4
+bindsym $mod+Shift+5 move container to workspace 5; workspace 5
+bindsym $mod+Shift+6 move container to workspace 6; workspace 6
+bindsym $mod+Shift+7 move container to workspace 7; workspace 7
+bindsym $mod+Shift+8 move container to workspace 8; workspace 8
+
+# --- WINDOW RULES (Floating Apps) ---
+# Gw rapihin list floating apps lu [cite: 17]
+for_window [class="Pavucontrol"] floating enable
+for_window [class="Galculator"] floating enable
+for_window [class="GParted"] floating enable
+for_window [class="Lxappearance"] floating enable
+for_window [class="Nitrogen"] floating enable
+for_window [class="Manjaro Settings Manager"] floating enable
+for_window [title="WifiManager"] floating enable, resize set 800 600, move position center
+for_window [instance="scratchterm"] floating enable, resize set 800 500, move scratchpad, scratchpad show
+
+# --- SYSTEM MANAGEMENT ---
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+# Menu Power pake script Polybar lu [cite: 20]
+bindsym $mod+0 exec --no-startup-id ~/.config/polybar/powermenu.sh
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3?' -b 'Yes' 'i3-msg exit'"
+
+# --- AUTOSTART ---
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id nitrogen --restore
+exec --no-startup-id xfce4-power-manager
+exec --no-startup-id greenclip daemon
+exec_always --no-startup-id autotiling
+exec --no-startup-id /usr/lib/kdeconnectd
+exec --no-startup-id kdeconnect-indicator
+exec --no-startup-id dunst
+# Auto start Conky
+exec_always --no-startup-id killall conky && conky -c ~/.config/conky/clock.conf & conky -c ~/.config/conky/quotes.conf &
+# exec_always --no-startup-id xcompmgr -c -t-5 -l-5 -r4.2 -o.55
+
+# COMPOSITOR
+# Wajib jalan biar transparansi Polybar lu aktif!
+exec_always --no-startup-id picom -b
+
+# BAR
+# Kill polybar lama & jalankan yang baru
+exec_always --no-startup-id ~/.config/polybar/launch.sh

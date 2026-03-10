@@ -1,0 +1,273 @@
+;==========================================================
+;   POLYBAR CONFIG - "MATTE DOFF" FINAL
+;   Style: Monochromatic, Soft Colors, Eye-Friendly + CapsLock
+;==========================================================
+
+[colors]
+; Background: Ngambil dark navy dari bagian atas langit (Opacity 80%)
+; Hex dasar: #1a1b2b
+background = #cc1a1b2b
+background-alt = #24283b
+
+; Text Primary: Putih bersih kayak font kanji di tengah (High Contrast)
+foreground = #e0def4
+
+; Text Muted: Ngambil warna awan tipis yang agak keabuan
+muted = #6b7089
+
+; Primary Accent: Warna Pink/Magenta dari ufuk langit (Ciamik buat border/active tab)
+accent = #f391a9
+
+; Secondary Accent: Purple/Violet transisi langit tengah
+secondary = #9d7cd8
+
+; Alert/Error: Soft Red biar tetep masuk ke skema warna warm-sunset
+alert = #ff757f
+
+; Success/Networking: Teal/Cyan (Vibes komet Tiamat)
+success = #73daca
+
+[bar/main]
+width = 100%
+height = 26pt
+radius = 0
+bottom = false
+
+background = ${colors.background}
+foreground = ${colors.foreground}
+
+border-bottom-size = 0pt
+border-color = #00000000
+
+padding-left = 1
+padding-right = 1
+module-margin = 1
+
+; Separator tegak lurus (Clean)
+separator = "|"
+separator-foreground = ${colors.muted}
+
+font-0 = "JetBrainsMono Nerd Font:style=Medium:size=10;2"
+font-1 = "JetBrainsMono Nerd Font:size=10;2"
+font-2 = "Font Awesome 6 Free:style=Solid:size=10;2"
+font-3 = "Noto Sans CJK JP:size=10;2"
+font-4 = "Font Awesome 6 Free:style=Solid:size=12;3"
+font-5 = "Font Awesome 6 Brands:style=Regular:size=12;3"
+font-6 = "Noto Color Emoji:scale=10;2"
+
+; --- SUSUNAN MODUL ---
+modules-left =  mediaplayer
+modules-center = nas i3 date
+; Capslock ditaruh paling kiri di grup kanan biar kelihatan pas nyala
+modules-right =  capslock temperature memory wlan pulseaudio battery  powermenu
+
+cursor-click = pointer
+cursor-scroll = ns-resize
+enable-ipc = true
+
+tray-position = none
+tray-maxsize = 16
+tray-background = ${colors.background}
+
+;==========================================================
+; MODULES
+;==========================================================
+
+[module/i3]
+type = internal/i3
+show-urgent = true
+index-sort = true
+enable-click = true
+enable-scroll = false
+
+ws-icon-0 = 1;
+ws-icon-1 = 2;
+ws-icon-2 = 3;
+ws-icon-3 = 4;
+ws-icon-4 = 5;
+ws-icon-default = 
+
+format = <label-state>
+
+label-focused = 
+label-focused-foreground = ${colors.accent}
+label-focused-padding = 1
+
+label-unfocused = 
+label-unfocused-foreground = ${colors.muted}
+label-unfocused-padding = 1
+
+label-urgent = 
+label-urgent-foreground = ${colors.alert}
+label-urgent-padding = 1
+
+
+[module/capslock]
+type = internal/xkeyboard
+; Blacklist biar numlock gak menuh-menuhin bar
+blacklist-0 = num lock
+blacklist-1 = scroll lock
+
+; Format cuma nampilin indikator kalau aktif
+format = <label-indicator>
+format-spacing = 0
+
+; Kalau Capslock Nyala: Warna Merah (Alert)
+label-indicator-on = " CAPS"
+label-indicator-on-foreground = ${colors.alert}
+label-indicator-on-padding = 0
+
+; Kalau Mati: Kosong (Hidden)
+label-indicator-off = ""
+
+[module/netspeed]
+type = internal/network
+interface = wlo1
+interval = 1.0
+
+format-connected = <label-connected>
+format-connected-background = ${colors.background}
+format-connected-padding = 1
+
+; Tampilan: ▼1.2M ▲50K (Tanpa spasi mubazir)
+; Panah Download (Teal) | Panah Upload (Purple)
+label-connected = "%{F#73daca}Down:%downspeed% %{F#9d7cd8}Up:%upspeed%"
+label-connected-foreground = ${colors.foreground}
+
+label-disconnected = "%{F#ff757f}x%{F-}"
+
+[module/date]
+type = internal/date
+interval = 1
+date = %H:%M
+date-alt = %d %B %Y
+format-prefix = " "
+format-prefix-foreground = ${colors.accent}
+label = %date%
+label-foreground = ${colors.foreground}
+
+[module/temperature]
+type = internal/temperature
+interval = 2
+thermal-zone = 0
+warn-temperature = 75
+format = <ramp> <label>
+format-warn = <ramp> <label-warn>
+format-warn-foreground = ${colors.alert}
+label = %temperature-c%
+label-warn = %temperature-c%
+ramp-0 = 
+ramp-1 = 
+ramp-2 = 
+; Perbaikan: ganti 'primary' jadi 'accent'
+ramp-foreground = ${colors.accent}
+
+[module/mediaplayer]
+type = custom/script
+exec = ~/.config/polybar/scripts/player-mpris-tail.py
+tail = true
+
+; Styling
+format-foreground = #a6e3a1
+format-background = #1e1e2e
+format-padding = 2
+
+; --- INTERACTION ---
+; Klik Kiri = Play/Pause
+; Klik Kanan = Next
+; Scroll = Volume (Opsional)
+click-left = playerctl play-pause
+click-right = playerctl next
+click-middle = playerctl previous
+
+[module/filesystem]
+type = internal/fs
+interval = 25
+mount-0 = /home
+format-mounted-prefix = " "
+format-mounted-prefix-foreground = ${colors.accent}
+label-mounted = %free%
+
+[module/memory]
+type = internal/memory
+interval = 2
+; format-prefix = " "
+format-prefix-foreground = ${colors.accent}
+label = %mb_used%
+
+[module/cpu]
+type = internal/cpu
+interval = 2
+format-prefix = " "
+format-prefix-foreground = ${colors.accent}
+label = %percentage%%
+
+[module/wlan]
+type = custom/script
+
+; Panggil script status yang baru kita buat
+exec = ~/.config/i3/scripts/wifi_status.sh
+
+; Refresh tiap 5 detik
+interval = 5
+
+; KLIK KIRI (Panggil menu Rofi Manager yang tadi)
+click-left = ~/.config/i3/scripts/rofi_wifi.sh &
+
+; Styling (Opsional, karena icon udah ada di script)
+format-foreground = #ffffff
+
+[network-base]
+type = internal/network
+interval = 5
+
+[module/nas]
+type = custom/script
+exec = if mountpoint -q /mnt/mynas; then echo "%{F#00ff00}%{F-} NAS"; else echo "%{F#707880}%{F-} NAS"; fi
+interval = 5
+click-left = ~/.scripts/nas_toggle.sh
+
+[module/pulseaudio]
+type = internal/pulseaudio
+format-volume = <ramp-volume> <label-volume>
+label-volume = %percentage%%
+ramp-volume-0 = 
+ramp-volume-1 = 
+ramp-volume-2 = 
+ramp-volume-foreground = ${colors.accent}
+label-muted =  Muted
+label-muted-foreground = ${colors.muted}
+
+[module/battery]
+type = internal/battery
+battery = BAT0
+adapter = AC
+full-at = 98
+poll-interval = 5
+
+format-charging =  <label-charging>
+format-charging-prefix-foreground = ${colors.accent}
+label-charging = %percentage%%
+
+format-discharging = <ramp-capacity> <label-discharging>
+label-discharging = %percentage%%
+
+format-full =   Full
+format-full-prefix-foreground = ${colors.accent}
+
+ramp-capacity-0 = 
+ramp-capacity-1 = 
+ramp-capacity-2 = 
+ramp-capacity-3 = 
+ramp-capacity-4 = 
+ramp-capacity-foreground = ${colors.accent}
+
+[module/powermenu]
+type = custom/text
+content = 
+content-foreground = ${colors.alert} 
+click-left = ~/.config/polybar/powermenu.sh
+
+[settings]
+screenchange-reload = true
+pseudo-transparency = true
